@@ -148,7 +148,7 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 .day { margin-top: 40px; }
 .day li { padding: 22px 0; border-top: 1px solid #2B3952; }
 .day p { margin-top: 4px; color: #C9D3E6; }
-.film { width: min(100%, 372px); margin-inline: auto; aspect-ratio: 720 / 1560; border-radius: 28px; background: var(--speaking); }
+.film { width: min(100%, 372px); margin-inline: auto; aspect-ratio: 720 / 1560; background: var(--speaking); }
 
 /* Trial and questions */
 .trial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: 44px; background: var(--speaking); }
