@@ -1,4 +1,4 @@
-/* Prepoch website, 25 Dec 2026: the app's 1.4 look. Flat section colours, the drawn students, white sheets with round corners. */
+/* Prepoch website, 25 Dec 2026: the app's 1.4 look. Flat section colours, the drawn students, straight-edged colour sections (owner, 25 Dec). */
 @font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(assets/fonts/source-serif-4-600.woff2) format("woff2"); }
 @font-face { font-family: "Source Serif 4"; font-weight: 600; font-style: italic; font-display: swap; src: url(assets/fonts/source-serif-4-600-italic.woff2) format("woff2"); }
 
@@ -18,7 +18,6 @@
   --right-bg: #E4F3E9;
   --wrong: #B32D31;
   --wrong-bg: #F9E5E3;
-  --r-sheet: clamp(32px, 5vw, 64px);
   --r-card: 32px;
   --r-m: 20px;
   --gutter: clamp(20px, 5vw, 48px);
@@ -61,7 +60,7 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 .nav a { padding: 12px 0; font-size: 16px; font-weight: 500; text-decoration: none; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
-/* Hero: the students sit at the edge of the next sheet, as on the app's first page. */
+/* Hero: the students sit at the edge of the next section, as on the app's first page. */
 .hero { background: var(--sky); padding-top: clamp(32px, 5vw, 64px); overflow: hidden; }
 .hero .lede { margin-top: 24px; }
 .hero .btn { margin-top: 32px; }
@@ -70,11 +69,7 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 .students img { position: absolute; left: 0; top: 0; width: 100%; }
 
 .sheet { position: relative; padding-block: var(--section); }
-.sheet::before { content: ""; position: absolute; inset: calc(-1 * var(--r-sheet)) 0 auto; height: calc(var(--r-sheet) + 1px); border-radius: var(--r-sheet) var(--r-sheet) 0 0; background: inherit; }
 .white { background: #fff; }
-.hero + .sheet { margin-top: 0; }
-.hero { padding-bottom: calc(var(--r-sheet) - 2px); }
-.sheet:not(:last-child) { padding-bottom: calc(var(--section) + var(--r-sheet)); }
 .top { max-width: 780px; margin-bottom: clamp(32px, 4.5vw, 56px); }
 .top .lede { margin-top: 20px; }
 
@@ -137,7 +132,6 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .phone { width: min(100%, 372px); margin-inline: auto; padding: 9px; border-radius: 58px; background: #0B1220; }
 .phone > * { width: 100%; border-radius: 50px; }
-.phone.rim { box-shadow: 0 0 0 1.5px #4A5670; }
 .points { margin-top: 36px; }
 .points li { padding: 22px 0; border-top: 1px solid var(--line); }
 .points p { margin-top: 6px; color: var(--text-2); }
@@ -154,7 +148,7 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 .day { margin-top: 40px; }
 .day li { padding: 22px 0; border-top: 1px solid #2B3952; }
 .day p { margin-top: 4px; color: #C9D3E6; }
-.phone video { aspect-ratio: 886 / 1920; background: var(--ink); object-fit: cover; }
+.film { width: min(100%, 372px); margin-inline: auto; aspect-ratio: 720 / 1560; border-radius: 28px; background: var(--speaking); }
 
 /* Trial and questions */
 .trial { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); overflow: hidden; border-radius: 44px; background: var(--speaking); }
@@ -186,11 +180,11 @@ h3 { font-size: 22px; font-weight: 600; letter-spacing: -.012em; line-height: 1.
 
 /* Support, Privacy, Terms */
 .docs { background: #fff; }
-.doc-head { background: var(--sky); padding: clamp(28px, 5vw, 64px) 0 calc(var(--r-sheet) + clamp(28px, 4vw, 48px)); }
+.doc-head { background: var(--sky); padding: clamp(28px, 5vw, 64px) 0 clamp(28px, 5vw, 56px); }
 .doc-head h1 { font-size: clamp(42px, 7vw, 80px); }
 .doc-head p { margin-top: 16px; color: var(--text-2); }
 .doc-wrap { max-width: 800px; }
-.doc { padding-block: clamp(36px, 5vw, 64px) calc(var(--section) + var(--r-sheet)); }
+.doc { padding-block: clamp(36px, 5vw, 64px) var(--section); }
 .doc h2 { margin: 52px 0 14px; font-size: 30px; line-height: 1.15; }
 .doc h3 { margin: 28px 0 8px; font-size: 19px; }
 .doc p + p, .doc ul + p { margin-top: 14px; }
